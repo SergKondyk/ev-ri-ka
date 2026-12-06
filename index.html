@@ -146,10 +146,9 @@
 
   /* фокус по центру экрана и затемнение при наведении */
   [data-focus]{opacity:var(--f,1);transition:opacity .25s linear}
-  .case{transition:filter .35s ease}
-  @media (hover:hover){
-    .grid:has(.case:hover) .case:not(:hover){filter:brightness(.35)}
-  }
+  .case img{filter:grayscale(1);transition:filter .5s ease}
+  @media (hover:hover){.case:hover img{filter:none}}
+  @media (hover:none){.case.on img{filter:none}}
 
   /* окно согласия на cookie */
   .consent{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;
@@ -304,6 +303,7 @@
       var t=Math.min(Math.max((d-0.25)/0.75,0),1);
       t=t*t*(3-2*t);
       el.style.setProperty('--f',(1-0.6*t).toFixed(3));
+      el.classList.toggle('on',t<0.05);
     });
   }
   function req(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
