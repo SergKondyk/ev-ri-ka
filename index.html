@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Видеосъёмка в Геленджике и Новороссийске — корпоративные фильмы, видеопрезентации, реклама | EV-RI-KA</title>
-<meta name="description" content="Видеосъёмка в Геленджике и Новороссийске под ключ: корпоративные фильмы, видеопрезентации компаний, рекламные ролики. От идеи и сценария до съёмки, монтажа и графики. sergeikondyk@gmail.com">
+<meta name="description" content="Видеосъёмка в Геленджике и Новороссийске под ключ: корпоративные фильмы, видеопрезентации компаний, рекламные ролики. От идеи и сценария до съёмки, монтажа и графики. +7 964 557-57-45, sergeikondyk@gmail.com">
 <meta name="keywords" content="видеосъёмка Геленджик, видеосъёмка Новороссийск, корпоративный фильм, видеопрезентация, рекламный ролик, видеопродакшн Краснодарский край">
 <link rel="canonical" href="https://www.ev-ri-ka.ru/">
 <meta property="og:type" content="website">
@@ -23,6 +23,7 @@
   "url": "https://www.ev-ri-ka.ru/",
   "image": "https://www.ev-ri-ka.ru/poster.jpg",
   "email": "sergeikondyk@gmail.com",
+  "telephone": "+79645575745",
   "description": "Видеосъёмка в Геленджике и Новороссийске: корпоративные фильмы, видеопрезентации, рекламные ролики.",
   "areaServed": [
     {"@type": "City", "name": "Геленджик"},
@@ -40,31 +41,36 @@
 </script>
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;overflow:hidden;background:#000}
+  html{background:#000}
   body{
     font-family:"Helvetica Neue",Helvetica,Arial,"Nimbus Sans","Liberation Sans",sans-serif;
-    color:#fff;-webkit-font-smoothing:antialiased;
+    color:#fff;background:#000;-webkit-font-smoothing:antialiased;
   }
-  .bg{position:fixed;inset:0;z-index:0}
+  a{color:inherit}
+  .pad{padding-left:max(clamp(16px,3vw,40px),env(safe-area-inset-left));padding-right:max(clamp(16px,3vw,40px),env(safe-area-inset-right))}
+
+  /* ——— первый экран ——— */
+  .hero{
+    position:relative;overflow:hidden;
+    height:100vh;height:100svh;min-height:320px;
+    display:grid;grid-template-rows:auto 1fr auto;
+    padding-top:clamp(16px,3vw,40px);
+    padding-bottom:max(clamp(16px,3vw,40px),env(safe-area-inset-bottom));
+  }
+  .bg{position:absolute;inset:0;z-index:0}
   .bg video{width:100%;height:100%;object-fit:cover;display:block}
   .bg::after{
     content:"";position:absolute;inset:0;
     background:
       linear-gradient(to right,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 60%),
-      linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 28%,rgba(0,0,0,.15) 50%,rgba(0,0,0,.82) 100%);
+      linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 28%,rgba(0,0,0,.15) 50%,rgba(0,0,0,.85) 100%);
   }
-  main{
-    position:relative;z-index:1;
-    height:100vh;height:100svh;
-    display:grid;grid-template-rows:auto 1fr auto;
-    overflow-y:auto;-webkit-overflow-scrolling:touch;
-    padding:clamp(16px,3vw,40px);
-    padding-bottom:max(clamp(16px,3vw,40px),env(safe-area-inset-bottom));
-  }
-  header{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .hero > :not(.bg){position:relative;z-index:1}
+  header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
   .logo{font-weight:700;font-size:clamp(15px,1.4vw,20px);letter-spacing:.02em;text-transform:uppercase}
-  .mail{color:#fff;text-decoration:none;font-size:clamp(13px,1.1vw,16px);border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:1px}
-  .mail:hover{border-color:#fff}
+  .contacts{display:flex;gap:clamp(12px,2vw,28px);flex-wrap:wrap;justify-content:flex-end}
+  .contacts a{text-decoration:none;font-size:clamp(13px,1.1vw,16px);border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:1px}
+  .contacts a:hover{border-color:#fff}
   .kicker{font-size:clamp(11px,.85vw,13px);letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:clamp(8px,1.2vw,16px)}
   h1{
     font-weight:700;letter-spacing:-.035em;line-height:.95;
@@ -78,56 +84,89 @@
   }
   .services h2{font-size:clamp(13px,1.05vw,16px);font-weight:700;letter-spacing:-.005em;margin-bottom:6px}
   .services p{font-size:clamp(12px,.9vw,14px);line-height:1.35;opacity:.78}
-  footer{
-    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  .hero-foot{
+    display:flex;justify-content:space-between;gap:16px;
     margin-top:clamp(14px,2vw,28px);font-size:clamp(11px,.85vw,13px);opacity:.7
   }
-  footer a{color:inherit;text-decoration:none}
+  .hero-foot a{text-decoration:none}
+
+  /* ——— проекты ——— */
+  .work{padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(40px,6vw,96px)}
+  .work-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,48px);align-items:end;
+    border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:clamp(20px,3vw,40px);margin-bottom:clamp(24px,4vw,56px)}
+  .work-head h2{font-size:clamp(32px,5vw,80px);font-weight:700;letter-spacing:-.035em;line-height:.95}
+  .work-head p{font-size:clamp(14px,1.2vw,18px);line-height:1.4;opacity:.8;max-width:46ch}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,4vw,64px) clamp(12px,2vw,28px)}
+  .case{grid-column:span 6}
+  .case.wide{grid-column:span 12}
+  .case img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#111}
+  .case.wide img{aspect-ratio:21/9}
+  .case .meta{display:grid;grid-template-columns:2.2em 1fr;gap:0 12px;margin-top:14px}
+  .case .num{font-size:12px;opacity:.5;padding-top:3px;font-variant-numeric:tabular-nums}
+  .case h3{font-size:clamp(16px,1.4vw,21px);font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+  .case .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-bottom:8px}
+  .case p{font-size:clamp(13px,1vw,15px);line-height:1.45;opacity:.8;max-width:58ch}
+
+  .cta{border-top:1px solid rgba(255,255,255,.25);padding-top:clamp(32px,5vw,72px);padding-bottom:max(clamp(32px,5vw,72px),env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+  .cta h2{font-size:clamp(28px,4.4vw,68px);font-weight:700;letter-spacing:-.035em;line-height:.98;max-width:16ch}
+  .cta .links{display:flex;flex-direction:column;gap:10px;font-size:clamp(16px,1.6vw,24px);text-align:right}
+  .cta .links a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+  .cta small{grid-column:1/-1;font-size:12px;opacity:.5;margin-top:24px}
+
   @media (max-width:900px){
     .services{grid-template-columns:1fr 1fr;row-gap:12px}
+    .case{grid-column:span 12}
+    .case.wide img{aspect-ratio:16/9}
+    .work-head{grid-template-columns:1fr}
+    .cta{grid-template-columns:1fr}
+    .cta .links{text-align:left}
   }
   @media (max-width:560px){
     .lead{display:none}
     .services p{font-size:11.5px;line-height:1.3}
     .services h2{margin-bottom:3px}
-    footer span:last-child{display:none}
+    .hero-foot span:last-child{display:none}
+    .contacts{gap:4px 14px}
   }
   @media (max-height:640px) and (min-width:561px){
     .services p{display:none}
   }
   /* телефон в горизонтальной ориентации и другие низкие экраны */
   @media (max-height:500px){
-    main{padding:14px 20px;padding-bottom:max(12px,env(safe-area-inset-bottom));
-      padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+    .hero{padding-top:14px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
     .kicker{margin-bottom:6px;font-size:10px}
     h1{font-size:clamp(26px,7.5vh,40px);max-width:none;margin-bottom:12px}
     .lead{display:none}
     .services{grid-template-columns:repeat(4,1fr);gap:12px;padding-top:8px}
     .services h2{font-size:12px;margin-bottom:0}
     .services p{display:none}
-    footer{margin-top:8px;font-size:10px}
-    footer span:last-child{display:none}
+    .hero-foot{margin-top:8px;font-size:10px}
   }
   @media (prefers-reduced-motion:reduce){.bg video{display:none}.bg{background:url(poster.jpg) center/cover}}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true">
-  <video autoplay muted loop playsinline preload="auto" poster="poster.jpg">
-    <source src="video.webm" type="video/webm">
-    <source src="video.mp4" type="video/mp4">
-  </video>
-</div>
 
-<main>
+<section class="hero pad">
+  <div class="bg" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" poster="poster.jpg">
+      <source src="video.webm" type="video/webm">
+      <source src="video.mp4" type="video/mp4">
+    </video>
+  </div>
+
   <header>
     <div class="logo">EV-RI-KA</div>
-    <a class="mail" href="mailto:sergeikondyk@gmail.com">sergeikondyk@gmail.com</a>
+    <div class="contacts">
+      <a href="tel:+79645575745">+7 964 557-57-45</a>
+      <a href="mailto:sergeikondyk@gmail.com">sergeikondyk@gmail.com</a>
+    </div>
   </header>
 
   <div></div>
 
-  <section>
+  <div>
     <p class="kicker">Видеопродакшн · Геленджик · Новороссийск</p>
     <h1>Видеосъёмка в&nbsp;Геленджике и&nbsp;Новороссийске</h1>
     <p class="lead">Снимаем корпоративные фильмы, видеопрезентации и рекламу под ключ: идея, сценарий, съёмка, монтаж, цвет, графика и звук. Работаем на всём черноморском побережье Краснодарского края.</p>
@@ -135,7 +174,7 @@
     <div class="services">
       <article>
         <h2>Видеосъёмка</h2>
-        <p>Съёмка в Геленджике, Новороссийске и окрестностях: производство, виноградники, отели, события, аэросъёмка с дрона.</p>
+        <p>Съёмка в Геленджике, Новороссийске и окрестностях: производство, виноградники, отели, рестораны, события.</p>
       </article>
       <article>
         <h2>Корпоративный фильм</h2>
@@ -151,11 +190,102 @@
       </article>
     </div>
 
-    <footer>
+    <div class="hero-foot">
       <span>© EV-RI-KA, Геленджик</span>
-      <span>Напишите задачу — ответим с идеей и сметой: <a href="mailto:sergeikondyk@gmail.com">sergeikondyk@gmail.com</a></span>
-    </footer>
-  </section>
-</main>
+      <span>Проекты ниже ↓</span>
+    </div>
+  </div>
+</section>
+
+<section class="work pad" id="work">
+  <div class="work-head">
+    <h2>Проекты</h2>
+    <p>Реклама, видеопрезентации, документальное кино и съёмки для брендов и городов. Сами придумываем, снимаем, монтируем и делаем графику — поэтому картинка и смысл не теряются по дороге от идеи к ролику.</p>
+  </div>
+
+  <div class="grid">
+    <article class="case wide">
+      <img src="work/p08.jpg" alt="Коммуникационный дизайн для наружной рекламы ВТБ: цифровая стела с рекламой вклада в городе" loading="lazy" width="1600" height="900">
+      <div class="meta"><span class="num">01</span><div>
+        <div class="tag">Коммуникационный дизайн</div>
+        <h3>ВТБ — наружная реклама</h3>
+        <p>Коммуникационный дизайн для наружной рекламы банка: визуал вклада для городских цифровых стел, который читается с расстояния и за пару секунд.</p>
+      </div></div>
+    </article>
+
+    <article class="case">
+      <img src="work/p01.jpg" alt="Съёмка соревнований по парусному спорту в Геленджике: яхтсмен настраивает такелаж" loading="lazy" width="1600" height="900">
+      <div class="meta"><span class="num">02</span><div>
+        <div class="tag">Спорт · Геленджик, осень 2025</div>
+        <h3>Соревнования по парусному спорту</h3>
+        <p>Съёмка парусной регаты в Геленджике: гонки, подготовка лодок, крупные планы рук и такелажа — всё, из чего складывается характер спорта.</p>
+      </div></div>
+    </article>
+
+    <article class="case">
+      <img src="work/p05.jpg" alt="Видеовизитка Геленджика: вечерняя набережная и ресторан Rony Oyster" loading="lazy" width="1600" height="900">
+      <div class="meta"><span class="num">03</span><div>
+        <div class="tag">Видеовизитка города</div>
+        <h3>Геленджик</h3>
+        <p>Видеовизитка Геленджика: вечерний город, набережная, рестораны и живой свет — курорт, каким его хочется увидеть вживую.</p>
+      </div></div>
+    </article>
+
+    <article class="case">
+      <img src="work/p09.jpg" alt="Видеопрезентация к юбилею завода Gancia" loading="lazy" width="1600" height="900">
+      <div class="meta"><span class="num">04</span><div>
+        <div class="tag">Видеопрезентация</div>
+        <h3>Gancia — юбилей завода</h3>
+        <p>Видеопрезентация к юбилею завода Gancia: бренд и продукт, снятые не в студии, а в живой среде.</p>
+      </div></div>
+    </article>
+
+    <article class="case">
+      <img src="work/p03.jpg" alt="Кадр из съёмок: пара на закате у моря" loading="lazy" width="1600" height="900">
+      <div class="meta"><span class="num">05</span><div>
+        <div class="tag">Из съёмок</div>
+        <h3>Режимное время</h3>
+        <p>Работа с естественным светом: силуэты, закат, глубокие тени.</p>
+      </div></div>
+    </article>
+
+    <article class="case wide">
+      <img src="work/p06.jpg" alt="Документальный фильм про Карелию: озеро среди скал и соснового леса" loading="lazy" width="1600" height="900">
+      <div class="meta"><span class="num">06</span><div>
+        <div class="tag">Документальный фильм</div>
+        <h3>Карелия</h3>
+        <p>Документальный фильм про Карелию: озёра, скалы и сосновый лес — место, которое само становится героем.</p>
+      </div></div>
+    </article>
+
+    <article class="case">
+      <img src="work/p07.jpg" alt="Кадр из съёмок: катера на воде, вид с высокого берега сквозь сосны" loading="lazy" width="1600" height="900">
+      <div class="meta"><span class="num">07</span><div>
+        <div class="tag">Из съёмок</div>
+        <h3>Вода и движение</h3>
+        <p>Общие планы с высокого берега: катера, следы на воде, сосны на переднем плане.</p>
+      </div></div>
+    </article>
+
+    <article class="case">
+      <img src="work/p10.jpg" alt="Видеопрезентация онлайн-сервиса: съёмка героя и анимированная инфографика" loading="lazy" width="1600" height="900">
+      <div class="meta"><span class="num">08</span><div>
+        <div class="tag">Видеопрезентация</div>
+        <h3>Съёмка и графика</h3>
+        <p>Видеопрезентация онлайн-сервиса: съёмка героя, 3D-объекты и анимированная инфографика в одной системе.</p>
+      </div></div>
+    </article>
+  </div>
+</section>
+
+<section class="cta pad">
+  <h2>Расскажите задачу — предложим идею и смету</h2>
+  <div class="links">
+    <a href="tel:+79645575745">+7 964 557-57-45</a>
+    <a href="mailto:sergeikondyk@gmail.com">sergeikondyk@gmail.com</a>
+  </div>
+  <small>© EV-RI-KA · Видеосъёмка в Геленджике и Новороссийске</small>
+</section>
+
 </body>
 </html>
