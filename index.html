@@ -63,7 +63,7 @@
     content:"";position:absolute;inset:0;
     background:
       linear-gradient(to right,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 60%),
-      linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 28%,rgba(0,0,0,.15) 50%,rgba(0,0,0,.85) 100%);
+      linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 28%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.75) 78%,#000 100%);
   }
   .hero > :not(.bg){position:relative;z-index:1}
   header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
@@ -143,6 +143,13 @@
     .services p{display:none}
     .hero-foot{margin-top:8px;font-size:10px}
   }
+
+  /* фокус по центру экрана и затемнение при наведении */
+  [data-focus]{opacity:var(--f,1);transition:opacity .25s linear}
+  .case{transition:filter .35s ease}
+  @media (hover:hover){
+    .grid:has(.case:hover) .case:not(:hover){filter:brightness(.35)}
+  }
   @media (prefers-reduced-motion:reduce){.bg video{display:none}.bg{background:url(poster.jpg) center/cover}}
 </style>
 </head>
@@ -198,13 +205,13 @@
 </section>
 
 <section class="work pad" id="work">
-  <div class="work-head">
+  <div class="work-head" data-focus>
     <h2>Проекты</h2>
     <p>Видеопрезентации, документальное кино, видеография и съёмки для брендов и городов. Сами придумываем, снимаем, монтируем и делаем графику — поэтому картинка и смысл не теряются по дороге от идеи к ролику.</p>
   </div>
 
   <div class="grid">
-    <article class="case wide">
+    <article data-focus class="case wide">
       <img src="work/p05.jpg" alt="Видеовизитка Геленджика: вечерняя набережная и ресторан Rony Oyster" loading="lazy" width="1600" height="900">
       <div class="meta"><span class="num">01</span><div>
         <div class="tag">Видеовизитка города</div>
@@ -213,7 +220,7 @@
       </div></div>
     </article>
 
-    <article class="case">
+    <article data-focus class="case">
       <img src="work/p01.jpg" alt="Съёмка соревнований по парусному спорту в Геленджике: яхтсмен настраивает такелаж" loading="lazy" width="1600" height="900">
       <div class="meta"><span class="num">02</span><div>
         <div class="tag">Спорт · Геленджик, осень 2025</div>
@@ -222,7 +229,7 @@
       </div></div>
     </article>
 
-    <article class="case">
+    <article data-focus class="case">
       <img src="work/p09.jpg" alt="Видеопрезентация к юбилею завода Gancia" loading="lazy" width="1600" height="900">
       <div class="meta"><span class="num">03</span><div>
         <div class="tag">Видеопрезентация</div>
@@ -231,7 +238,7 @@
       </div></div>
     </article>
 
-    <article class="case">
+    <article data-focus class="case">
       <img src="work/p03.jpg" alt="Видеография «Отношения за кадром»: силуэты пары на закате у моря" loading="lazy" width="1600" height="900">
       <div class="meta"><span class="num">04</span><div>
         <div class="tag">Видеография</div>
@@ -240,7 +247,7 @@
       </div></div>
     </article>
 
-    <article class="case">
+    <article data-focus class="case">
       <img src="work/p10.jpg" alt="Видеопрезентация онлайн-сервиса: съёмка героя и анимированная инфографика" loading="lazy" width="1600" height="900">
       <div class="meta"><span class="num">05</span><div>
         <div class="tag">Видеопрезентация</div>
@@ -249,7 +256,7 @@
       </div></div>
     </article>
 
-    <article class="case wide">
+    <article data-focus class="case wide">
       <img src="work/p07.jpg" alt="Документальный фильм про Карелию: катера на озере, вид с высокого берега сквозь сосны" loading="lazy" width="1600" height="900">
       <div class="meta"><span class="num">06</span><div>
         <div class="tag">Документальный фильм</div>
@@ -260,7 +267,7 @@
   </div>
 </section>
 
-<section class="cta pad">
+<section class="cta pad" data-focus>
   <h2>Расскажите задачу — предложим идею и смету</h2>
   <div class="links">
     <a href="tel:+79645575745">+7 964 557-57-45</a>
@@ -269,5 +276,31 @@
   <small>© EV-RI-KA · Видеосъёмка в Геленджике и Новороссийске</small>
 </section>
 
+
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-focus]'));
+  var ticking=false;
+  function upd(){
+    ticking=false;
+    var h=innerHeight, y=scrollY, max=document.documentElement.scrollHeight-h;
+    // у конца страницы точка фокуса опускается, чтобы нижний блок тоже попадал в центр
+    var focus=h/2+Math.max(0,h/2-(max-y));
+    els.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      var c=Math.min(Math.max(focus,r.top),r.bottom);
+      var d=Math.abs(c-focus)/(h*0.55);
+      var t=Math.min(Math.max((d-0.25)/0.75,0),1);
+      t=t*t*(3-2*t);
+      el.style.setProperty('--f',(1-0.6*t).toFixed(3));
+    });
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',req);
+  addEventListener('load',upd);
+  upd();
+})();
+</script>
 </body>
 </html>
