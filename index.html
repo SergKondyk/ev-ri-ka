@@ -57,6 +57,7 @@
     position:relative;z-index:1;
     height:100vh;height:100svh;
     display:grid;grid-template-rows:auto 1fr auto;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
     padding:clamp(16px,3vw,40px);
     padding-bottom:max(clamp(16px,3vw,40px),env(safe-area-inset-bottom));
   }
@@ -93,6 +94,19 @@
   }
   @media (max-height:640px) and (min-width:561px){
     .services p{display:none}
+  }
+  /* телефон в горизонтальной ориентации и другие низкие экраны */
+  @media (max-height:500px){
+    main{padding:14px 20px;padding-bottom:max(12px,env(safe-area-inset-bottom));
+      padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+    .kicker{margin-bottom:6px;font-size:10px}
+    h1{font-size:clamp(26px,7.5vh,40px);max-width:none;margin-bottom:12px}
+    .lead{display:none}
+    .services{grid-template-columns:repeat(4,1fr);gap:12px;padding-top:8px}
+    .services h2{font-size:12px;margin-bottom:0}
+    .services p{display:none}
+    footer{margin-top:8px;font-size:10px}
+    footer span:last-child{display:none}
   }
   @media (prefers-reduced-motion:reduce){.bg video{display:none}.bg{background:url(poster.jpg) center/cover}}
 </style>
