@@ -150,6 +150,17 @@
   @media (hover:hover){
     .grid:has(.case:hover) .case:not(:hover){filter:brightness(.35)}
   }
+
+  /* окно согласия на cookie */
+  .consent{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;
+    max-width:560px;background:#0b0b0b;border:1px solid rgba(255,255,255,.18);padding:16px 18px;display:none;
+    font-size:13px;line-height:1.45;color:rgba(255,255,255,.85)}
+  .consent.show{display:block}
+  .consent a{color:#fff}
+  .consent .btns{display:flex;gap:8px;margin-top:12px}
+  .consent button{flex:1;font:inherit;font-weight:700;padding:10px 12px;cursor:pointer;border:1px solid #fff;background:#fff;color:#000}
+  .consent button.no{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .cta small a{color:inherit}
   @media (prefers-reduced-motion:reduce){.bg video{display:none}.bg{background:url(poster.jpg) center/cover}}
 </style>
 </head>
@@ -273,7 +284,7 @@
     <a href="tel:+79645575745">+7 964 557-57-45</a>
     <a href="mailto:sergeikondyk@gmail.com">sergeikondyk@gmail.com</a>
   </div>
-  <small>© EV-RI-KA · Видеосъёмка в Геленджике и Новороссийске</small>
+  <small>© EV-RI-KA · Видеосъёмка в Геленджике и Новороссийске · <a href="privacy.html">Политика обработки персональных данных</a> · <a href="#" id="cookie-settings">Настройки cookie</a></small>
 </section>
 
 
@@ -300,6 +311,36 @@
   addEventListener('resize',req);
   addEventListener('load',upd);
   upd();
+})();
+</script>
+
+<div class="consent" id="consent" role="dialog" aria-label="Согласие на cookie">
+  Мы используем cookie и Яндекс Метрику, чтобы понимать, как посетители пользуются сайтом. Метрика включится только с вашего согласия. Подробнее — в <a href="privacy.html">политике обработки персональных данных</a>.
+  <div class="btns"><button type="button" class="yes" id="consent-yes">Принять</button><button type="button" class="no" id="consent-no">Отказаться</button></div>
+</div>
+<script>
+(function(){
+  var KEY='evrika-consent', box=document.getElementById('consent');
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function metrika(){
+    if(window.__ym) return; window.__ym=1;
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114916503', 'ym');
+    ym(114916503, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  }
+  var v=get();
+  if(v==='yes') metrika(); else if(v!=='no') box.classList.add('show');
+  document.getElementById('consent-yes').onclick=function(){set('yes');box.classList.remove('show');metrika()};
+  document.getElementById('consent-no').onclick=function(){
+    var was=get()==='yes'; set('no'); box.classList.remove('show');
+    if(was) location.reload();
+  };
+  document.getElementById('cookie-settings').onclick=function(e){e.preventDefault();box.classList.add('show')};
 })();
 </script>
 </body>
